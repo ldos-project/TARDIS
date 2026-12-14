@@ -1,0 +1,64 @@
+trace=3,000,000 events, num_entities=124,521, candidates=123,581, UNCAPPED (no eviction)
+Building Full History windowed co-occurrence table (cap=10,000,000) ...
+  candidates: 123,581 / 124,521 objects, 2,996,688 / 3,000,000 accesses retained
+  accumulated 9,999,693 unique candidate pairs (pruned 423,886,676 singletons along the way)
+  built in 1128.1s (9,999,693 unique pairs, peak RSS=3.54GB)
+Building AvgInterarrival/Bloom/Mithril blind pass (cap=10,000,000) ...
+  [fair baselines] 123,581/124,521 candidates, 2,996,688 accesses retained, pair-table cap=10,000,000 (2x num_candidates)
+  [fair baselines] accumulated 9,999,693 unique candidate pairs (pruned 423,886,676 along the way)
+[blind pass] built in 1551.2s (9,999,693 unique pairs, peak RSS=7.15GB)
+=== p=0.3: 60,161 candidate-eligible reference pairs ===
+  [uniform] 60161 positives, 120322 total pairs, train=60161 test=60161
+    TARDIS: test_acc=0.790 (31.7s)
+    [pairwise baselines lookup: 0.0s]
+    AvgInterarrival: test_acc=0.718
+    Bloom: test_acc=0.498
+    Mithril: test_acc=0.718
+    FullHistory: test_acc=0.718
+  [popularity] 60161 positives, 120322 total pairs, train=60161 test=60161
+    TARDIS: test_acc=0.790 (32.0s)
+    [pairwise baselines lookup: 0.0s]
+    AvgInterarrival: test_acc=0.714
+    Bloom: test_acc=0.498
+    Mithril: test_acc=0.712
+    FullHistory: test_acc=0.716
+  p=0.3 done in 80.5s
+=== p=0.5: 38,876 candidate-eligible reference pairs ===
+  [uniform] 38876 positives, 77752 total pairs, train=38876 test=38876
+    TARDIS: test_acc=0.826 (31.5s)
+    [pairwise baselines lookup: 0.0s]
+    AvgInterarrival: test_acc=0.728
+    Bloom: test_acc=0.500
+    Mithril: test_acc=0.728
+    FullHistory: test_acc=0.728
+  [popularity] 38876 positives, 77752 total pairs, train=38876 test=38876
+    TARDIS: test_acc=0.827 (31.7s)
+    [pairwise baselines lookup: 0.0s]
+    AvgInterarrival: test_acc=0.723
+    Bloom: test_acc=0.500
+    Mithril: test_acc=0.721
+    FullHistory: test_acc=0.727
+  p=0.5 done in 75.9s
+=== p=1.0: 24,504 candidate-eligible reference pairs ===
+  [uniform] 24504 positives, 49008 total pairs, train=24504 test=24504
+    TARDIS: test_acc=0.846 (31.4s)
+    [pairwise baselines lookup: 0.0s]
+    AvgInterarrival: test_acc=0.717
+    Bloom: test_acc=0.499
+    Mithril: test_acc=0.717
+    FullHistory: test_acc=0.717
+  [popularity] 24504 positives, 49008 total pairs, train=24504 test=24504
+    TARDIS: test_acc=0.843 (32.3s)
+    [pairwise baselines lookup: 0.0s]
+    AvgInterarrival: test_acc=0.714
+    Bloom: test_acc=0.499
+    Mithril: test_acc=0.710
+    FullHistory: test_acc=0.716
+  p=1.0 done in 73.8s
+ALL DONE
+0.3 uniform {'TARDIS': 79.0, 'AvgInterarrival': 71.8, 'Bloom': 49.8, 'Mithril': 71.8, 'FullHistory': 71.8}
+0.3 popularity {'TARDIS': 79.0, 'AvgInterarrival': 71.4, 'Bloom': 49.8, 'Mithril': 71.2, 'FullHistory': 71.6}
+0.5 uniform {'TARDIS': 82.6, 'AvgInterarrival': 72.8, 'Bloom': 50.0, 'Mithril': 72.8, 'FullHistory': 72.8}
+0.5 popularity {'TARDIS': 82.7, 'AvgInterarrival': 72.3, 'Bloom': 50.0, 'Mithril': 72.1, 'FullHistory': 72.7}
+1.0 uniform {'TARDIS': 84.6, 'AvgInterarrival': 71.7, 'Bloom': 49.9, 'Mithril': 71.7, 'FullHistory': 71.7}
+1.0 popularity {'TARDIS': 84.3, 'AvgInterarrival': 71.4, 'Bloom': 49.9, 'Mithril': 71.0, 'FullHistory': 71.6}

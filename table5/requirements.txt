@@ -1,0 +1,1 @@
+optuna>=3.0   # only for tune_table5.py; the other Table 5 scripts use the standard library

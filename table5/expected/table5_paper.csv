@@ -1,0 +1,9 @@
+workload,LRUForgive,S3FIFOForgive
+wiki_upload,+12.00,+0.65
+wiki_text,+9.93,+0.87
+meta_kv,+7.77,+0.87
+tencent_photo,+0.60,+0.00
+tencent_block,+3.53,+1.01
+meta_cdn,+2.94,+0.63
+alibaba_block,+2.71,+0.81
+twitter,+2.70,+0.00

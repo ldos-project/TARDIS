@@ -1,0 +1,121 @@
+{
+  "_comment": [
+    "Per-workload hyperparameters for Table 5 (500-trial TPE search on the tuning split, Table 8 of the paper).",
+    "lr = alpha. ctx_speed is the libCacheSim parameter; the paper reports lambda, related by",
+    "ctx_speed = (1 - exp(-20*lambda)) / 10 (context is advanced in batches of 10 requests; see LRUForgiveEmbCache.cpp).",
+    "threshold = forgiveness similarity threshold tau. null => libCacheSim default (0.4).",
+    "emb_budget = sketch budget as a multiple of cache capacity in objects (5x in the paper)."
+  ],
+  "cache_size_ratio": 0.01,
+  "emb_budget": 5,
+  "policies": {
+    "LRUForgive": {
+      "baseline_algo": "lru",
+      "algo": "LRUForgiveEmbCache",
+      "workloads": {
+        "wiki_upload": {
+          "lr": 0.036,
+          "lambda": 1.58e-06,
+          "ctx_speed": 3.16e-06,
+          "threshold": null
+        },
+        "wiki_text": {
+          "lr": 0.04,
+          "lambda": 5.4e-06,
+          "ctx_speed": 1.08e-05,
+          "threshold": null
+        },
+        "meta_kv": {
+          "lr": 0.298,
+          "lambda": 5.15e-08,
+          "ctx_speed": 1.03e-07,
+          "threshold": null
+        },
+        "tencent_photo": {
+          "lr": 0.097,
+          "lambda": 4.96e-07,
+          "ctx_speed": 9.92e-07,
+          "threshold": null
+        },
+        "tencent_block": {
+          "lr": 0.319,
+          "lambda": 7.1e-07,
+          "ctx_speed": 1.42e-06,
+          "threshold": null
+        },
+        "meta_cdn": {
+          "lr": 0.499,
+          "lambda": 7.3e-08,
+          "ctx_speed": 1.46e-07,
+          "threshold": null
+        },
+        "alibaba_block": {
+          "lr": 0.014,
+          "lambda": 6.45e-08,
+          "ctx_speed": 1.29e-07,
+          "threshold": null
+        },
+        "twitter": {
+          "lr": 0.286,
+          "lambda": 5.25e-07,
+          "ctx_speed": 1.05e-06,
+          "threshold": null
+        }
+      }
+    },
+    "S3FIFOForgive": {
+      "baseline_algo": "s3fifo",
+      "algo": "s3fifoforgive-embcache",
+      "workloads": {
+        "wiki_upload": {
+          "lr": 0.025,
+          "lambda": 5.35e-07,
+          "ctx_speed": 1.07e-06,
+          "threshold": null
+        },
+        "wiki_text": {
+          "lr": 0.046,
+          "lambda": 3.45e-06,
+          "ctx_speed": 6.9e-06,
+          "threshold": null
+        },
+        "meta_kv": {
+          "lr": 0.034,
+          "lambda": 4.2e-07,
+          "ctx_speed": 8.4e-07,
+          "threshold": null
+        },
+        "tencent_photo": {
+          "lr": 0.08,
+          "lambda": 4.19e-07,
+          "ctx_speed": 8.38e-07,
+          "threshold": null
+        },
+        "tencent_block": {
+          "lr": 0.013,
+          "lambda": 6e-08,
+          "ctx_speed": 1.2e-07,
+          "threshold": null
+        },
+        "meta_cdn": {
+          "lr": 0.488,
+          "lambda": 3.61e-06,
+          "ctx_speed": 7.22e-06,
+          "threshold": null
+        },
+        "alibaba_block": {
+          "lr": 0.059,
+          "lambda": 0.000334,
+          "ctx_speed": 0.0006658,
+          "threshold": null
+        },
+        "twitter": {
+          "lr": 0.067,
+          "lambda": 1.18e-05,
+          "ctx_speed": 2.36e-05,
+          "threshold": null
+        }
+      }
+    }
+  }
+}

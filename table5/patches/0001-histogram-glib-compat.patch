@@ -1,0 +1,14 @@
+--- a/libCacheSim/dataStructure/histogram.c
++++ b/libCacheSim/dataStructure/histogram.c
+@@ -42,8 +42,9 @@ void update_histogram(ReuseHistogram* hist, uint64_t distance,
+     BinEntry* new_bin = (BinEntry*)malloc(sizeof(BinEntry));
+     new_bin->frequency = 1;
+     new_bin->threshold = new_thres;
+-    g_hash_table_insert(hist->bins, g_memdup2(&distance, sizeof(uint64_t)),
+-                        new_bin);
++    uint64_t* key = (uint64_t*)malloc(sizeof(uint64_t));
++    *key = distance;
++    g_hash_table_insert(hist->bins, key, new_bin);
+   }
+ }
+ 

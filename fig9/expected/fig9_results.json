@@ -1,0 +1,66 @@
+{
+  "accuracy_pct": {
+    "0.3": {
+      "uniform": {
+        "FullHistory": 71.8,
+        "AvgInterarrival": 71.8,
+        "Bloom": 49.8,
+        "Mithril": 71.8,
+        "TARDIS": 79.0
+      },
+      "popularity": {
+        "FullHistory": 71.6,
+        "AvgInterarrival": 71.4,
+        "Bloom": 49.8,
+        "Mithril": 71.2,
+        "TARDIS": 79.0
+      }
+    },
+    "0.5": {
+      "uniform": {
+        "FullHistory": 72.8,
+        "AvgInterarrival": 72.8,
+        "Bloom": 50.0,
+        "Mithril": 72.8,
+        "TARDIS": 82.6
+      },
+      "popularity": {
+        "FullHistory": 72.7,
+        "AvgInterarrival": 72.3,
+        "Bloom": 50.0,
+        "Mithril": 72.1,
+        "TARDIS": 82.7
+      }
+    },
+    "1.0": {
+      "uniform": {
+        "FullHistory": 71.7,
+        "AvgInterarrival": 71.7,
+        "Bloom": 49.9,
+        "Mithril": 71.7,
+        "TARDIS": 84.6
+      },
+      "popularity": {
+        "FullHistory": 71.6,
+        "AvgInterarrival": 71.4,
+        "Bloom": 49.9,
+        "Mithril": 71.0,
+        "TARDIS": 84.3
+      }
+    }
+  },
+  "config": {
+    "source": "paper run (Figure 9), rivendell, Python 3.9.12 / numba 0.55.1 / optuna 5.0.0",
+    "n_requests": 3000000,
+    "n_sessions": 20,
+    "window": 200,
+    "pair_cap": 10000000,
+    "n_trials": 15,
+    "seed": 0,
+    "n_positive": {
+      "0.3": 60161,
+      "0.5": 38876,
+      "1.0": 24504
+    }
+  }
+}

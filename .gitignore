@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+fig9/results*/
+table5/results*/
+table5/libCacheSim/
+table5/traces/data/
+*.part
+.DS_Store
