@@ -98,7 +98,9 @@ def main():
     refs_raw = ground_truth_pairs(df, node_id, p_levels=P_LEVELS)
     refs = {}
     for p in P_LEVELS:
-        refs[p] = sorted((int(a), int(b)) for a, b in refs_raw[p] if counts[a] >= 5 and counts[b] >= 5)
+        # keep the set's iteration order (deterministic for int tuples): it fixes the order of the
+        # labeled dataset and hence the train/test split used in the paper's run
+        refs[p] = [(int(a), int(b)) for a, b in refs_raw[p] if counts[a] >= 5 and counts[b] >= 5]
         print(f'[3/5] p >= {p}: {len(refs_raw[p]):,} related pairs, {len(refs[p]):,} with both ends visited >= 5x')
 
     # ---- 4. baselines' state (one blind pass each, same pair budget) ----

@@ -32,32 +32,6 @@ This repository provides the artifact for two results of our NSDI'27 paper `TARD
    - See [`cache-eviction/README.md`](cache-eviction/README.md) for detailed instructions
    - Many-core Linux server recommended (30–60 CPU-hours for all workloads); supports per-workload subsets
 
-## Expected Results
-
-**Figure 9**: test accuracy (%) of recovering Wikipedia-clickstream relationships ([`relationship-recovery/expected/`](relationship-recovery/expected)).
-
-| p | negatives | FullHistory | AvgInterarrival | Bloom | Mithril | **TARDIS** |
-|---|---|---:|---:|---:|---:|---:|
-| 0.3 | uniform | 71.8 | 71.8 | 49.8 | 71.8 | **79.0** |
-| 0.3 | popularity | 71.6 | 71.4 | 49.8 | 71.2 | **79.0** |
-| 0.5 | uniform | 72.8 | 72.8 | 50.0 | 72.8 | **82.6** |
-| 0.5 | popularity | 72.7 | 72.3 | 50.0 | 72.1 | **82.7** |
-| 1.0 | uniform | 71.7 | 71.7 | 49.9 | 71.7 | **84.6** |
-| 1.0 | popularity | 71.6 | 71.4 | 49.9 | 71.0 | **84.3** |
-
-**Table 5**: average relative miss-ratio reduction (%) over the base policy, at 1% cache size ([`cache-eviction/expected/`](cache-eviction/expected)).
-
-| Workload | LRUForgive | S3FIFOForgive |
-|---|---:|---:|
-| Wiki Upload | +12.00 | +0.65 |
-| Wiki Text | +9.93 | +0.87 |
-| Meta KV | +7.77 | +0.87 |
-| Tencent Photo | +0.60 | +0.00 |
-| Tencent Block | +3.53 | +1.01 |
-| Meta CDN | +2.94 | +0.63 |
-| Alibaba Block | +2.71 | +0.81 |
-| Twitter | +2.70 | +0.00 |
-
 ## TARDIS Sketch
 
 ### Step 1: Define Entities, Clock and Update Trigger
