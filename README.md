@@ -3,7 +3,7 @@
 
 TARDIS is a temporal relationship sketch for online systems control. It compresses each entity's activity history into a short vector, so that the cosine similarity of two sketches recovers a recency-weighted measure of how closely their activity aligns in time, without keeping explicit pairwise state. Controllers use this similarity as an auxiliary signal alongside their existing state, for example to retain a cache eviction candidate that is closely related to recently accessed objects.
 
-This repository provides the artifact for two results of our NSDI'27 paper `TARDIS: A Temporal Relationship Sketch for Online Systems Control`: the relationship-recovery comparison of Figure 9 (`fig9/`) and the TARDIS-augmented cache eviction results of Table 5 (`table5/`).
+This repository provides the artifact for two results of our NSDI'27 paper `TARDIS: A Temporal Relationship Sketch for Online Systems Control`: the relationship-recovery comparison of Figure 9 (`relationship-recovery/`) and the TARDIS-augmented cache eviction results of Table 5 (`cache-eviction/`).
 
 ## Artifact Evaluation
 
@@ -12,9 +12,9 @@ This repository provides the artifact for two results of our NSDI'27 paper `TARD
    git clone <repository-url> tardis-artifact
    cd tardis-artifact
    python3 -m venv .venv && source .venv/bin/activate
-   pip install -r fig9/requirements.txt -r table5/requirements.txt
+   pip install -r relationship-recovery/requirements.txt -r cache-eviction/requirements.txt
    ```
-   Table 5 also needs a C++ toolchain: on Ubuntu run `table5/install_deps_ubuntu.sh`; on macOS run `brew install cmake glib zstd pkg-config`.
+   Table 5 also needs a C++ toolchain: on Ubuntu run `cache-eviction/install_deps_ubuntu.sh`; on macOS run `brew install cmake glib zstd pkg-config`.
 
 2. **Getting started (about 10 minutes):**
    ```bash
@@ -25,16 +25,16 @@ This repository provides the artifact for two results of our NSDI'27 paper `TARD
 3. **Choose the result to reproduce:**
 
    **Option A: Figure 9, relationship recovery**
-   - See [`fig9/README.md`](fig9/README.md) for detailed instructions
+   - See [`relationship-recovery/README.md`](relationship-recovery/README.md) for detailed instructions
    - Single machine, 1 core, 16 GB RAM, about 1 hour
 
    **Option B: Table 5, cache eviction**
-   - See [`table5/README.md`](table5/README.md) for detailed instructions
+   - See [`cache-eviction/README.md`](cache-eviction/README.md) for detailed instructions
    - Many-core Linux server recommended (30–60 CPU-hours for all workloads); supports per-workload subsets
 
 ## Expected Results
 
-**Figure 9**: test accuracy (%) of recovering Wikipedia-clickstream relationships ([`fig9/expected/`](fig9/expected)).
+**Figure 9**: test accuracy (%) of recovering Wikipedia-clickstream relationships ([`relationship-recovery/expected/`](relationship-recovery/expected)).
 
 | p | negatives | FullHistory | AvgInterarrival | Bloom | Mithril | **TARDIS** |
 |---|---|---:|---:|---:|---:|---:|
@@ -45,7 +45,7 @@ This repository provides the artifact for two results of our NSDI'27 paper `TARD
 | 1.0 | uniform | 71.7 | 71.7 | 49.9 | 71.7 | **84.6** |
 | 1.0 | popularity | 71.6 | 71.4 | 49.9 | 71.0 | **84.3** |
 
-**Table 5**: average relative miss-ratio reduction (%) over the base policy, at 1% cache size ([`table5/expected/`](table5/expected)).
+**Table 5**: average relative miss-ratio reduction (%) over the base policy, at 1% cache size ([`cache-eviction/expected/`](cache-eviction/expected)).
 
 | Workload | LRUForgive | S3FIFOForgive |
 |---|---:|---:|
@@ -66,7 +66,7 @@ An entity is the object whose activity history is compared (a cached object, a V
 
 ### Step 2: Maintain Sketches (Algorithm 1)
 
-Python implementation: `fig9/lib/tardis_sketch.py`.
+Python implementation: `relationship-recovery/lib/tardis_sketch.py`.
 
 ```python
 from lib.tardis_sketch import TardisSketch
@@ -110,10 +110,10 @@ S3FIFOForgive additionally takes the S3-FIFO parameters `small-size-ratio`, `gho
 ## Repository Layout
 
 ```
-fig9/                Figure 9: run_fig9.py, plot_fig9.py, lib/ (sketch + baselines), data/, expected/
-table5/              Table 5: setup_libcachesim.sh, download_traces.py, tune_table5.py, run_table5.py,
-                     summarize_table5.py, params.json, traces/, patches/, expected/
-scripts/             getting_started.sh
+relationship-recovery/  Figure 9: run_fig9.py, plot_fig9.py, lib/ (sketch + baselines), data/, expected/
+cache-eviction/         Table 5: setup_libcachesim.sh, download_traces.py, tune_table5.py, run_table5.py,
+                        summarize_table5.py, params.json, traces/, patches/, expected/
+scripts/                getting_started.sh
 ```
 
 The VM migration, request load balancing and Apache Traffic Server experiments (Figures 11–14, Table 6) need multi-node CloudLab testbeds and are not part of this artifact.

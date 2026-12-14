@@ -1,8 +1,8 @@
 __pycache__/
 *.pyc
-fig9/results*/
-table5/results*/
-table5/libCacheSim/
-table5/traces/data/
+relationship-recovery/results*/
+cache-eviction/results*/
+cache-eviction/libCacheSim/
+cache-eviction/traces/data/
 *.part
 .DS_Store

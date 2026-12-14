@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Fetch and build the TARDIS-augmented libCacheSim (LRUForgiveEmbCache, S3FIFOForgiveEmbCache).
-# Result: table5/libCacheSim/_build/bin/cachesim
+# Result: cache-eviction/libCacheSim/_build/bin/cachesim
 set -euo pipefail
 cd "$(dirname "$0")"
 
