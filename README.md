@@ -89,5 +89,3 @@ cache-eviction/         Table 5: setup_libcachesim.sh, download_traces.py, tune_
                         summarize_table5.py, params.json, traces/, patches/, expected/
 scripts/                getting_started.sh
 ```
-
-The VM migration, request load balancing and Apache Traffic Server experiments (Figures 11–14, Table 6) need multi-node CloudLab testbeds and are not part of this artifact.
